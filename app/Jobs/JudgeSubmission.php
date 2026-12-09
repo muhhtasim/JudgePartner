@@ -105,14 +105,16 @@ class JudgeSubmission implements ShouldQueue
                 'C:\\MinGW\\bin\\g++.exe',
                 'g++'
             ],
-            'javac' => [
-                'C:\\Program Files\\Amazon Corretto\\jdk17.0.18_9\\bin\\javac.exe',
-                'javac'
-            ],
-            'java' => [
-                'C:\\Program Files\\Amazon Corretto\\jdk17.0.18_9\\bin\\java.exe',
-                'java'
-            ],
+            'javac' => array_merge(
+                glob('C:\\Program Files\\Amazon Corretto\\jdk*\\bin\\javac.exe') ?: [],
+                glob('C:\\Program Files\\Java\\jdk*\\bin\\javac.exe') ?: [],
+                ['javac']
+            ),
+            'java' => array_merge(
+                glob('C:\\Program Files\\Amazon Corretto\\jdk*\\bin\\java.exe') ?: [],
+                glob('C:\\Program Files\\Java\\jdk*\\bin\\java.exe') ?: [],
+                ['java']
+            ),
         ];
 
         if (isset($paths[$name])) {
